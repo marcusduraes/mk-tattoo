@@ -116,7 +116,7 @@ body.mo #scrim{opacity:1;pointer-events:auto}
   <div class="ab">
     <figure class="frame rv" style="margin:0"><div class="ph" data-k="sobre"></div></figure>
     <div class="rv">
-      <h3>Prazer, eu sou o Maike.</h3>
+      <h3>Prazer, eu sou o Maick.</h3>
       <p>Sou tatuador em Capitão Enéas, MG, e trabalho com lettering, fine line e blackwork. Atendo com hora marcada: me chama no WhatsApp, manda sua ideia e eu te passo o orçamento.</p>
       <div class="btns"><a class="btn" href="#galeria"><b data-t="Ver galeria">Ver galeria</b></a><a class="btn lt wa" href="#"><b data-t="Falar comigo">Falar comigo</b></a></div>
     </div>
@@ -255,7 +255,7 @@ $('#cid').textContent=CFG.cidade;$('#cy').textContent=`© ${new Date().getFullYe
 
 const F=CFG.fotos;
 const img=(src,alt='',pos='center')=>`<img src="${src}" alt="${alt}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">`;
-$$('.ph').forEach(e=>{const k=e.dataset.k;e.innerHTML=img(F[k],k==='hero'||k==='sobre'?'Maike, tatuador da MK Tattoo':'Tatuagem em destaque',k==='sobre'?'center 20%':'center')});
+$$('.ph').forEach(e=>{const k=e.dataset.k;e.innerHTML=img(F[k],k==='hero'||k==='sobre'?'Maick, tatuador da MK Tattoo':'Tatuagem em destaque',k==='sobre'?'center 20%':'center')});
 
 /* colagem inclinada */
 ['#t1','#t2','#t3'].forEach((s,k)=>{const set=F.colagem.slice(k*4,k*4+4).map(src=>`<div class="tile">${img(src)}</div>`).join('');$(s).innerHTML=set+set});
