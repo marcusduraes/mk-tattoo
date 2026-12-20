@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Tattoo</title>
+<meta name="claude:search" content="Site de portfólio do tatuador MK Tattoo, de Minas Gerais, em tema escuro com vermelho vinho. Tem hero com retrato emoldurado e palavras gigantes, colagem inclinada de fotos, seção sobre, galeria em masonry com lightbox, números de experiência, chamada para orçamento e rodapé. Lembra um site de artista em Webflow, estilo blackwork e realismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--bg2:#190006;--wine:#57061c;--red:#e3001b;--pink:#ead6dc;--ink:#fff;--muted:#d9c9ce;--disp:"Big Shoulders Display","Anton",Impact,sans-serif;--glow:0 0 22px rgba(227,0,27,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.ph{width:100%;height:100%}
+.frame{border:1px solid var(--red);box-shadow:var(--glow);background:#0b0003;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<style>
+#ld{position:fixed;inset:0;z-index:99;background:var(--bg2);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+#ld.out{transform:translateY(-100%)}
+#ld span{font-family:"UnifrakturMaguntia",serif;font-size:64px;color:var(--pink);text-shadow:0 0 18px var(--red)}
+</style>
+<div id="ld" aria-hidden="true"><img src="img/logo.jpg" alt="" style="width:120px;border-radius:50%;box-shadow:0 0 30px rgba(227,0,27,.5)"></div>
+
+<!-- HEADER + MENU -->
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0 26px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.7),transparent)}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+header a,header button{pointer-events:auto}
+.logo{width:54px;height:54px;border-radius:50%;border:2px solid var(--red);background:#000;box-shadow:var(--glow);display:block;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
+.mbtn{background:none;border:0;color:var(--ink);font:800 28px/1 var(--disp);text-transform:uppercase;display:flex;gap:12px;align-items:center;cursor:pointer;padding:10px;min-height:44px;position:relative;z-index:61}
+.mbtn i{font-style:normal;font-weight:400;font-family:Inter;font-size:28px;transition:transform .4s}
+body.mo .mbtn i{transform:rotate(45deg)}
+#menu{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:60;background:var(--wine);border-radius:22px 0 0 22px;padding:110px 40px 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(105%);transition:transform .7s cubic-bezier(.8,0,.2,1)}
+body.mo #menu{transform:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li a{font:900 clamp(56px,10vw,92px)/1.05 var(--disp);text-transform:uppercase;display:inline-flex;align-items:flex-start;gap:10px;transition:color .3s}
+#menu li a:hover{color:var(--pink)}
+#menu li small{font:800 16px var(--disp);color:var(--red);margin-top:12px}
+#menu p{margin:0 0 14px;font-size:14px}
+#menu .soc{display:flex;gap:24px;font:800 26px var(--disp);text-transform:uppercase}
+#scrim{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .5s}
+body.mo #scrim{opacity:1;pointer-events:auto}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Início"><img src="img/logo.jpg" alt="MK Tattoo"></a>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><span id="mlbl">Menu</span><i>+</i></button>
+</div></header>
+<div id="scrim"></div>
+<nav id="menu" aria-label="Menu">
+  <ul>
+    <li><a href="#top">Início<small>01</small></a></li>
+    <li><a href="#galeria">Galeria<small>02</small></a></li>
+    <li><a href="#contato">Contato<small>03</small></a></li>
+  </ul>
+  <div><p>Redes</p><div class="soc"><a class="ig" href="#">Instagram</a><a class="wa" href="#">WhatsApp</a></div></div>
+</nav>
+
+<!-- HERO -->
+<style>
+#top{position:relative;min-height:100vh;display:grid;place-items:center;padding:96px 0 60px;overflow:hidden}
+.hw{position:absolute;font:400 clamp(110px,19vw,300px)/.8 Anton,var(--disp);text-transform:uppercase;transform:skewX(-10deg);white-space:nowrap;z-index:0;will-change:transform}
+.hw:nth-child(1){top:6%;left:-4%}.hw:nth-child(2){top:44%;left:-12%}.hw:nth-child(3){top:24%;right:-14%}.hw:nth-child(4){bottom:2%;right:-6%}
+.hero-pic{position:relative;z-index:1;width:min(500px,86vw);aspect-ratio:5/7}.hero-pic img{filter:grayscale(1) contrast(1.08) brightness(.9)}
+@media(max-width:700px){.hw{font-size:28vw}}
+</style>
+<section id="top">
+  <div class="hw" data-s="-.35">MK</div>
+  <div class="hw" data-s=".25">Tattoo</div>
+  <div class="hw" data-s="-.2">Arte</div>
+  <div class="hw" data-s=".3">Traço</div>
+  <figure class="hero-pic frame" style="margin:0"><div class="ph" data-k="hero"></div></figure>
+</section>
+
+<!-- COLAGEM INCLINADA -->
+<style>
+.tilt{position:relative;height:clamp(320px,48vw,560px);overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.tilt-in{position:absolute;left:-20%;right:-20%;top:-20%;transform:rotate(-12deg);display:grid;gap:18px}
+.trow{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.trow:nth-child(2){animation-direction:reverse;animation-duration:70s}
+.trow .tile{width:clamp(220px,30vw,420px);aspect-ratio:4/3;border:6px solid #2a0610;flex:none;overflow:hidden}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="tilt" aria-hidden="true"><div class="tilt-in"><div class="trow" id="t1"></div><div class="trow" id="t2"></div><div class="trow" id="t3"></div></div></div>
+
+<!-- SOBRE -->
+<style>
+#sobre{background:linear-gradient(var(--bg),var(--bg2) 60%);padding:40px 0 120px}
+#sobre h2{font-size:clamp(48px,7vw,80px);margin-bottom:40px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:end}
+.ab .frame{aspect-ratio:1/1}
+.ab h3{font-size:clamp(28px,3vw,38px);text-transform:none;font-weight:800;margin-bottom:14px}
+.ab p{margin:0 0 26px;color:var(--muted);max-width:52ch}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;font:800 24px/52px var(--disp);text-transform:uppercase;border:1px solid var(--red);overflow:hidden;position:relative;box-shadow:var(--glow);background:var(--wine);color:#fff;cursor:pointer}
+.btn.lt{background:var(--pink);color:#2a0610;border-color:var(--pink)}
+.btn b{display:block;font-weight:inherit;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.btn b::after{content:attr(data-t);position:absolute;left:0;right:0;top:100%;text-align:center}
+.btn:hover b,.btn:focus-visible b{transform:translateY(-100%)}
+.btn b{position:relative}
+.ndt{font-size:13px;color:#a8949a;margin-top:18px}
+@media(max-width:800px){.ab{grid-template-columns:1fr}}
+</style>
+<section id="sobre"><div class="wrap">
+  <h2 class="rv">--Por trás de cada traço</h2>
+  <div class="ab">
+    <figure class="frame rv" style="margin:0"><div class="ph" data-k="sobre"></div></figure>
+    <div class="rv">
+      <h3>Prazer, eu sou o Maike.</h3>
+      <p>Sou tatuador em Capitão Enéas, MG, e trabalho com lettering, fine line e blackwork. Atendo com hora marcada: me chama no WhatsApp, manda sua ideia e eu te passo o orçamento.</p>
+      <div class="btns"><a class="btn" href="#galeria"><b data-t="Ver galeria">Ver galeria</b></a><a class="btn lt wa" href="#"><b data-t="Falar comigo">Falar comigo</b></a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- IMAGEM GRANDE -->
+<style>
+.big{background:var(--bg2);height:clamp(360px,62vw,760px);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(transparent,#000 18%,#000 70%,transparent)}
+.big .ph{position:absolute;inset:-12% 0;will-change:transform}
+</style>
+<div class="big" aria-hidden="true"><div class="ph" id="bigp" data-k="destaque"></div></div>
+
+<!-- PORTFÓLIO -->
+<style>
+#galeria{background:var(--bg2);padding:90px 0 120px;text-align:center}
+#galeria h2{font-size:clamp(56px,8vw,96px)}
+#galeria .sub{margin:14px 0 48px}
+.mas{columns:3;column-gap:26px;text-align:left}
+.mas button{all:unset;display:block;width:100%;margin-bottom:26px;break-inside:avoid;cursor:zoom-in;border:1px solid #5d0d22;box-shadow:0 0 16px rgba(227,0,27,.22);overflow:hidden;transition:transform .4s,border-color .3s}
+.mas button:hover,.mas button:focus-visible{transform:translateY(-4px);border-color:var(--red)}
+#galeria .btns{justify-content:center;margin-top:30px}
+@media(max-width:900px){.mas{columns:2;column-gap:14px}.mas button{margin-bottom:14px}}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,0,3,.94);display:none;place-items:center;padding:24px}
+#lb.on{display:grid}
+#lb .box{width:min(560px,92vw)}
+#lb .x{position:absolute;top:18px;right:18px;background:none;border:0;color:#fff;font:800 26px var(--disp);text-transform:uppercase;cursor:pointer;min-height:44px;padding:8px}
+</style>
+<section id="galeria"><div class="wrap">
+  <h2 class="rv">--Portfólio--</h2>
+  <p class="sub rv">Alguns dos meus trabalhos recentes.</p>
+  <div class="mas" id="mas"></div>
+  <div class="btns"><a class="btn ig" href="#"><b data-t="Ver no Instagram">Ver no Instagram</b></a><a class="btn lt wa" href="#"><b data-t="Falar comigo">Falar comigo</b></a></div>
+</div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" id="lbx">Fechar ✕</button><div class="box frame" id="lbb"></div></div>
+
+<!-- FRASE LETRA A LETRA -->
+<style>
+#frase{height:260vh;background:var(--bg2)}
+#frase .st{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;padding:0 16px}
+#frase h2{font:400 clamp(52px,9vw,128px)/1 Anton,var(--disp);max-width:12ch}
+#frase .ch{display:inline-block;opacity:0;filter:blur(12px);text-shadow:0 0 20px rgba(234,214,220,.25)}
+</style>
+<section id="frase"><div class="st"><h2 id="fr">Sua história eternizada na pele</h2></div></section>
+
+<!-- NÚMEROS -->
+<style>
+#num{background:var(--wine);padding:clamp(70px,9vw,110px) 0}
+.nh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.nh h2{font-size:clamp(44px,6vw,76px);max-width:15ch}
+.nh p{margin:0;max-width:30ch}
+.ng{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(16px,3vw,40px)}
+.ng div{border-top:3px solid #fff;padding-top:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.ng h3{font-size:clamp(22px,2.4vw,32px);font-weight:800}
+.ng strong{align-self:flex-end;font:900 clamp(80px,10vw,140px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px #fff}
+@media(max-width:700px){.ng{grid-template-columns:1fr}}
+</style>
+<section id="num"><div class="wrap">
+  <div class="nh rv"><h2>Dedicação pra cuidar do que é pra sempre</h2><p>Eu entro de cabeça em cada projeto. Afinal, ele vai ficar com você a vida inteira.</p></div>
+  <div class="ng">
+    <div class="rv"><h3>Tattoos no feed</h3><strong data-to="50" data-pre="+">+0</strong></div>
+    <div class="rv"><h3>Estilos no portfólio</h3><strong data-to="4" data-pre="">0</strong></div>
+    <div class="rv"><h3>Ano de estrada</h3><strong data-to="1" data-pre="">0</strong></div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<style>
+#cta{background:#000;padding:clamp(60px,8vw,90px) 0}
+.cbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:0 0 0 clamp(24px,5vw,64px);height:clamp(440px,40vw,480px);background:#000}
+.cbox .t{align-self:center;padding:40px 0}
+.cbox h2{font-size:clamp(40px,4.6vw,60px);margin-bottom:22px}
+.cbox p{margin:0 0 28px;max-width:40ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 8%,#000 80%,transparent);mask:linear-gradient(transparent,#000 8%,#000 80%,transparent)}
+.vc{display:grid;gap:16px;animation:up 30s linear infinite}
+.vc:nth-child(2){animation-direction:reverse;animation-duration:36s}
+.vc>div{aspect-ratio:4/5}
+@keyframes up{to{transform:translateY(-50%)}}
+@media(max-width:800px){.cbox{grid-template-columns:1fr;height:auto;padding:0 24px 24px}.cols{height:360px}}
+</style>
+<section id="cta"><div class="wrap">
+  <div class="cbox frame rv">
+    <div class="t"><h2>Bora falar da sua primeira ou próxima tattoo</h2><p>Me chama no WhatsApp, conta a sua ideia e a gente fecha o orçamento e o seu horário.</p><a class="btn wa" href="#"><b data-t="Falar comigo">Falar comigo</b></a></div>
+    <div class="cols" aria-hidden="true"><div class="vc" id="v1"></div><div class="vc" id="v2"></div></div>
+  </div>
+</div></section>
+
+<!-- RODAPÉ -->
+<style>
+#contato{background:var(--bg2);padding:50px 0}
+.fbox{padding:clamp(16px,2vw,24px);background:#000}
+.gbar{display:flex;justify-content:space-between;align-items:center;background:#ededed;border:2px solid var(--red);box-shadow:var(--glow);padding:clamp(14px,2vw,22px) clamp(18px,2.4vw,26px);color:var(--red);font:900 clamp(44px,7vw,78px)/1 var(--disp);text-transform:uppercase;transition:background .3s,color .3s}
+.gbar:hover{background:var(--red);color:#fff}
+.gbar svg{width:clamp(38px,4vw,52px);transition:transform .4s}.gbar:hover svg{transform:rotate(45deg)}
+.fg{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:24px;padding:44px 0 36px}
+.fg .logo{width:100px;height:100px;font-size:50px}
+.fg h4{margin:0 0 26px;font:800 30px var(--disp);text-transform:uppercase}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:700 19px var(--disp)}
+.fg a:hover{color:var(--red)}
+.fb{border-top:2px dashed #fff;padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:700 19px var(--disp)}
+@media(max-width:800px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer id="contato"><div class="wrap">
+  <div class="fbox frame">
+    <a class="gbar wa" href="#">Fale comigo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <div class="fg">
+      <div><div class="logo"><img src="img/logo.jpg" alt="MK Tattoo Studio"></div></div>
+      <div><h4>Navegue</h4><ul><li><a href="#top">Início ↗</a></li><li><a href="#galeria">Galeria ↗</a></li><li><a href="#contato">Contato ↗</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a class="ig" href="#">Instagram ↗</a></li><li><a class="wa" href="#">WhatsApp ↗</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul><li id="cid">Cidade/UF</li><li>Com hora marcada</li></ul></div>
+      <div><h4>Info</h4><ul><li id="cy">© MK Tattoo.</li><li>Todos os direitos reservados.</li></ul></div>
+    </div>
+    <div class="fb"><span>Desenvolvido por Marcus Durães</span><a href="#top">Voltar ao topo ↑</a></div>
+  </div>
+</div></footer>
+
+<script>
+{
+/* ===== CONFIG: troque aqui ===== */
+const CFG={
+  instagram:"https://www.instagram.com/mk_tatto0/",
+  whatsapp:"https://wa.me/message/4KSHLBCFZGHOA1",
+  cidade:"Capitão Enéas · MG",
+  fotos:{
+    hero:"img/p05.jpg", sobre:"img/p10.jpg", destaque:"img/destaque.jpg",
+    galeria:[["img/p00.jpg","Lettering na perna"],["img/p01.jpg","Explosão, traço fino"],["img/p04.jpg","Mãe e filho"],["img/p13.jpg","Floral na coluna"],["img/p30.jpg","Freira, pele artificial"],["img/p16.jpg","Notas musicais no pescoço"],["img/p25.jpg","Adaga nas costas"],["img/p31.jpg","Caveira, pele artificial"],["img/p21.jpg","Louros 1993"],["img/p12.jpg","Ramo fine line"]],
+    colagem:["p03","p08","p14","p11","p23","p28","p32","p20","p17","p19","p27","p29"].map(n=>`img/${n}.jpg`),
+    cta:[["img/p02.jpg","img/p06.jpg","img/p24.jpg"],["img/p26.jpg","img/p15.jpg","img/p09.jpg"]]
+  }
+};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.wa').forEach(a=>{a.href=CFG.whatsapp;a.target="_blank";a.rel="noopener"});
+$$('.ig').forEach(a=>{a.href=CFG.instagram;a.target="_blank";a.rel="noopener"});
+$('#cid').textContent=CFG.cidade;$('#cy').textContent=`© ${new Date().getFullYear()} MK Tattoo.`;
+
+const F=CFG.fotos;
+const img=(src,alt='',pos='center')=>`<img src="${src}" alt="${alt}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">`;
+$$('.ph').forEach(e=>{const k=e.dataset.k;e.innerHTML=img(F[k],k==='hero'||k==='sobre'?'Maike, tatuador da MK Tattoo':'Tatuagem em destaque',k==='sobre'?'center 20%':'center')});
+
+/* colagem inclinada */
+['#t1','#t2','#t3'].forEach((s,k)=>{const set=F.colagem.slice(k*4,k*4+4).map(src=>`<div class="tile">${img(src)}</div>`).join('');$(s).innerHTML=set+set});
+
+/* masonry */
+const H=["9/14","4/5","3/4","9/14","1/1","3/4","3/4","4/5","4/5","3/4"];
+$('#mas').innerHTML=F.galeria.map(([src,alt],i)=>`<button class="rv" data-i="${i}" aria-label="Ampliar: ${alt}"><div style="aspect-ratio:${H[i%H.length]}">${img(src,alt)}</div></button>`).join('');
+$('#mas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [src,alt]=F.galeria[+b.dataset.i];$('#lbb').innerHTML=`<img src="${src}" alt="${alt}" style="width:100%;max-height:86vh;object-fit:contain;background:#000">`;$('#lb').classList.add('on');$('#lbx').focus()});
+const closeLb=()=>$('#lb').classList.remove('on');
+$('#lbx').addEventListener('click',closeLb);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+
+/* colunas do CTA */
+['#v1','#v2'].forEach((s,k)=>{const set=F.cta[k].map(src=>`<div>${img(src)}</div>`).join('');$(s).innerHTML=set+set});
+
+/* menu */
+const setM=o=>{document.body.classList.toggle('mo',o);$('#mbtn').setAttribute('aria-expanded',o);$('#mlbl').textContent=o?'Fechar':'Menu'};
+$('#mbtn').addEventListener('click',()=>setM(!document.body.classList.contains('mo')));
+$('#scrim').addEventListener('click',()=>setM(false));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'){setM(false);closeLb()}});
+
+/* frase letra a letra */
+const fr=$('#fr');fr.innerHTML=fr.textContent.split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch" data-k="${Math.random().toFixed(3)}">${c}</span>`).join('')}</span>`).join(' ');
+const chs=$$('#fr .ch');
+
+/* reveal + contadores */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const to=+e.target.dataset.to,t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/1800),v=Math.round(to*(1-(1-p)**3));e.target.textContent=(e.target.dataset.pre??'+')+v;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
+$$('[data-to]').forEach(e=>cio.observe(e));
+
+/* scroll: palavras do hero, parallax e frase */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hw=$$('.hw'),bp=$('#bigp'),fs=$('#frase');
+const tick=()=>{const y=scrollY,vh=innerHeight;
+ hw.forEach(w=>w.style.transform=`translateX(${y*+w.dataset.s}px) skewX(-10deg)`);
+ const r=bp.parentElement.getBoundingClientRect();bp.style.transform=`translateY(${(r.top/vh)*-8}%)`;
+ const f=fs.getBoundingClientRect(),p=Math.min(1,Math.max(0,-f.top/(f.height-vh)*1.25));
+ chs.forEach(c=>{const k=+c.dataset.k*.8,v=Math.min(1,Math.max(0,(p-k)/.2));c.style.opacity=v;c.style.filter=`blur(${(1-v)*12}px)`})};
+if(reduce)chs.forEach(c=>{c.style.opacity=1;c.style.filter='none'});
+else{let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{tick();q=0})}},{passive:true});tick()}
+
+/* loader */
+const go=()=>setTimeout(()=>$('#ld').classList.add('out'),reduce?0:600);
+document.readyState==='complete'?go():addEventListener('load',go);
+}
+</script>
+</body>
+</html>
